@@ -1,0 +1,48 @@
+{
+  "name": "buzz-bot-kit",
+  "version": "0.1.0",
+  "description": "Small, unofficial TypeScript client for posting messages to Buzz channels over Nostr.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "buzz",
+    "nostr",
+    "bot",
+    "chat",
+    "nip-42"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "dependencies": {
+    "nostr-tools": "2.26.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/ws": "8.18.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "ws": "8.23.4"
+  },
+  "packageManager": "pnpm@12.23.0"
+}
